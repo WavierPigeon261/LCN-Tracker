@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LCN Exchange | Vangelico Live Feed</title>
+    <style>
+        :root {
+            --lcn-black: #0d0d0d;
+            --lcn-green: #2ecc71;
+            --lcn-red: #e74c3c;
+            --lcn-gray: #1a1a1a;
+            --lcn-text: #ffffff;
+        }
+
+        body {
+            background-color: var(--lcn-black);
+            color: var(--lcn-text);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .market-card {
+            background: var(--lcn-gray);
+            width: 450px;
+            padding: 40px;
+            border-radius: 4px;
+            border-top: 5px solid var(--lcn-green);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            text-align: center;
+            position: relative;
+        }
+
+        .lcn-logo {
+            font-size: 50px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .lcn-logo span { color: var(--lcn-green); }
+
+        .tagline {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .stock-info {
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+            padding: 20px 0;
+            margin-bottom: 20px;
+        }
+
+        .ticker { font-size: 18px; color: #aaa; margin-bottom: 10px; }
+
+        .percentage {
+            font-size: 72px;
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .up { color: var(--lcn-green); }
+        .down { color: var(--lcn-red); }
+
+        .timestamp {
+            font-size: 12px;
+            color: #444;
+            margin-top: 20px;
+        }
+
+        .status-dot {
+            height: 8px;
+            width: 8px;
+            background-color: var(--lcn-green);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="market-card">
+        <div class="lcn-logo">L<span>C</span>N</div>
+        <div class="tagline">Liberty City National Exchange</div>
+
+        <div class="stock-info">
+            <div class="ticker">VANGELICO (VAG)</div>
+            <div id="price" class="percentage up">+0.00%</div>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span> 
+            MARKET OPEN | IST
+        </div>
+        
+        <div id="clock" class="timestamp">Fetching IST...</div>
+    </div>
+
+    <script>
+        function updateMarket() {
+            const now = new Date();
+            // Convert to IST string for display
+            const istString = now.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", hour12: true });
+            document.getElementById('clock').innerText = "Last Verified: " + istString;
+
+            // Pseudo-Random Logic based on Day + Hour (Realistic fluctuation)
+            // This ensures it changes every hour but stays the same if you refresh within that hour
+            const seed = now.getDate() + now.getHours();
+            const fluctuation = (Math.sin(seed) * 12).toFixed(2);
+            
+            // Your "Target" recovery base
+            const baseRecovery = 42.00; 
+            const finalValue = (parseFloat(baseRecovery) + parseFloat(fluctuation)).toFixed(2);
+
+            const display = document.getElementById('price');
+            display.innerText = (finalValue >= 0 ? "+" : "") + finalValue + "%";
+            display.className = finalValue >= 0 ? "percentage up" : "percentage down";
+        }
+
+        updateMarket();
+        // Update every 30 seconds to keep the clock fresh
+        setInterval(updateMarket, 30000);
+    </script>
+</body>
+</html>
